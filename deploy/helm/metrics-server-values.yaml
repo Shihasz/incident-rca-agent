@@ -1,0 +1,12 @@
+# Local Kind cluster only: the kubelet uses self-signed certs, so TLS
+# verification against it is disabled. Do not reuse this in a real cluster.
+args:
+  - --kubelet-insecure-tls
+  - --kubelet-preferred-address-types=InternalIP
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
